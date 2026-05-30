@@ -4,7 +4,12 @@ package net.javaguides.sms.repository;
 import net.javaguides.sms.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Optional;
+
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    ThreadLocal<Object> findByEmail(String email);
+
+
+        Optional<User> findByEmail(String email);
+
 }

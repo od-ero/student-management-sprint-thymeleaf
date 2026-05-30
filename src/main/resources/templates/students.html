@@ -37,7 +37,6 @@
         </div>
     </div>
 </nav>
-<br/><br/><br/><br/>
 <div class="container" >
     <div class="row">
         <h1>List of Students</h1>
@@ -58,9 +57,9 @@
             <td th:text="${student.lastName}"></td>
             <td th:text="${student.email}"></td>
             <td>
-                <a class="btn btn-primary" th:href="@{/students/{studentId}/edit(studentId=${student.id})}">Edit</a>
-                <a class="btn btn-danger" th:href="@{/students/{studentId}/delete(studentId=${student.id})}">Delete</a>
-                <a class="btn btn-info" th:href="@{/students/{studentId}/view(studentId=${student.id})}">View</a>
+                <a class="btn btn-primary btn-sm" th:href="@{/students/{studentId}/edit(studentId=${student.id})}">Edit</a>
+                <a class="btn btn-danger btn-sm" th:href="@{/students/{studentId}/delete(studentId=${student.id})}">Delete</a>
+                <a class="btn btn-info btn-sm" th:href="@{/students/{studentId}/view(studentId=${student.id})}">View</a>
             </td>
         </tr>
         </tbody>

@@ -1,11 +1,11 @@
 package net.javaguides.sms.service.impl;
 
-import net.javaguides.sms.dto.StudentDto;
 import net.javaguides.sms.dto.UserDto;
 import net.javaguides.sms.entity.User;
 import net.javaguides.sms.mapper.UserMapper;
 import net.javaguides.sms.repository.UserRepository;
 import net.javaguides.sms.service.UserService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,9 +16,13 @@ public class UserServiceImpl implements UserService {
 
     private UserRepository userRepository;
 
-    public UserServiceImpl(UserRepository userRepository) {
+    private final BCryptPasswordEncoder bCryptPasswordEncoder;
+
+    public UserServiceImpl(UserRepository userRepository, BCryptPasswordEncoder bCryptPasswordEncoder) {
         this.userRepository = userRepository;
+        this.bCryptPasswordEncoder = bCryptPasswordEncoder;
     }
+
     @Override
 
     public List<UserDto> getAllUsers() {
@@ -31,7 +35,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void createUser(UserDto userDto) {
+
         User user = UserMapper.mapToUser(userDto);
+       user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
         userRepository.save(user);
 
     }
@@ -46,7 +52,10 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updateUser(UserDto userDto) {userRepository.save(UserMapper.mapToUser(userDto));
+    public void updateUser(UserDto userDto) {
+        User user = UserMapper.mapToUser(userDto);
+        user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
+        userRepository.save(user);
     }
 
     @Override
@@ -55,12 +64,16 @@ public class UserServiceImpl implements UserService {
         return null;
     }
 
-//    @Override
-//    public UserDto getUserByEmail(String userEmail) {
-//        User user = userRepository.findByEmail(userEmail).get();
-//        UserDto userDto = UserMapper.mapToUserDto(user);
-//        return userDto;
-//    }
+    @Override
+    public UserDto getUserByEmail(String userEmail) {
+        User user = (User) userRepository.findByEmail(userEmail).get();
+//        if(user == null) {
+//            throw new Exception("No user with given email found");
+//        }
+        UserDto userDto = UserMapper.mapToUserDto(user);
+
+        return userDto;
+    }
 
 
 }

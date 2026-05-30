@@ -37,7 +37,6 @@
         </div>
     </div>
 </nav>
-<br/><br/><br/><br/>
 <div class="container" >
     <div class="row">
         <h1>List of Users</h1>
@@ -60,9 +59,9 @@
             <td th:text="${user.role}"></td>
             <td th:text="${user.password}"></td>
             <td>
-                <a class="btn btn-primary" th:href="@{/users/{userId}/edit(userId=${user.id})}">Edit</a>
-                <a class="btn btn-danger" th:href="@{/users/{userId}/delete(userId=${user.id})}">Delete</a>
-                <a class="btn btn-info" th:href="@{/users/{userId}/view(userId=${user.id})}">View</a>
+                <a class="btn btn-primary btn-sm" th:href="@{/users/{userId}/edit(userId=${user.id})}">Edit</a>
+                <a class="btn btn-danger btn-sm" th:href="@{/users/{userId}/delete(userId=${user.id})}">Delete</a>
+                <a class="btn btn-info btn-sm" th:href="@{/users/{userId}/view(userId=${user.id})}">View</a>
             </td>
         </tr>
         </tbody>

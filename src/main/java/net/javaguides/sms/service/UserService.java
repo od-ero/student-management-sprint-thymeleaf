@@ -14,6 +14,8 @@ public interface UserService {
 
     UserDto deleteUser(Long userId);
 
+    UserDto getUserByEmail(String userEmail);
+
 
     //UserDto getUserByEmail(String userEmail);
 }

@@ -4,6 +4,8 @@ package net.javaguides.sms.controller;
 import jakarta.validation.Valid;
 import net.javaguides.sms.dto.UserDto;
 import net.javaguides.sms.service.UserService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -26,9 +28,10 @@ public class UserController {
     //handler to handle list users request
 
     @GetMapping("/users")
-    public String listUsers(Model model) {
+    public String listUsers(@AuthenticationPrincipal UserDetails userDetails, Model model) {
         List<UserDto> users = userService.getAllUsers();
         model.addAttribute("users", users);
+       // "User: " + userDetails.getName();
         return "users";
     }
 
